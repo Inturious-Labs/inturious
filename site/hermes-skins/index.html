@@ -103,11 +103,14 @@
     .hs-pl { margin-top: 3px; }
     .hs-sb { margin-top: 7px; border-radius: 4px; padding: 1px 6px; font-size: 10px; }
     .hs-meta {
-      display: flex; align-items: center; gap: 0.5rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem;
       padding: 0.4rem 0.5rem; background: #262626;
     }
-    .hs-nm { font-size: 0.8rem; font-weight: 600; flex: 1; word-break: break-all; color: #fff; }
-    .hs-sws { display: flex; gap: 2px; flex-wrap: wrap; max-width: 130px; }
+    .hs-nm {
+      flex: 1 1 100%; font-size: 0.8rem; font-weight: 600;
+      overflow-wrap: anywhere; color: #fff;
+    }
+    .hs-sws { display: flex; gap: 2px; flex-wrap: wrap; flex: 1 1 auto; }
     .hs-sw { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.4); display: inline-block; }
     .hs-copy, .hs-dl {
       font-size: 0.7rem; background: #333; color: #9fb3c8;
