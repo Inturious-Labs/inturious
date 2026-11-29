@@ -21,6 +21,9 @@ PRODUCTS_DIR = os.path.join(PROJECT_ROOT, "products")
 DECKS_DIR = os.path.join(PROJECT_ROOT, "decks")
 OUTPUT_FILE = os.path.join(PROJECT_ROOT, "sitemap.xml")
 
+# Root-level folders that are tooling/assets, not pages.
+NON_PAGE_DIRS = {"products", "decks", "img", "css", "scripts", "node_modules"}
+
 SITE_URL = "https://inturious.com"
 
 
@@ -50,6 +53,19 @@ def discover_decks():
     return slugs
 
 
+def discover_pages():
+    """Return slugs for root-level folders (other than assets/decks/products)
+    that hold an index.html, e.g. hermes-skins/."""
+    pages = []
+    for entry in sorted(os.listdir(PROJECT_ROOT)):
+        if entry in NON_PAGE_DIRS or entry.startswith("."):
+            continue
+        index_path = os.path.join(PROJECT_ROOT, entry, "index.html")
+        if os.path.isfile(index_path):
+            pages.append(entry)
+    return pages
+
+
 def generate_sitemap():
     today = datetime.now().strftime("%Y-%m-%d")
     urls = []
@@ -75,6 +91,14 @@ def generate_sitemap():
             "lastmod": today,
             "changefreq": "monthly",
             "priority": "0.7",
+        })
+
+    for slug in discover_pages():
+        urls.append({
+            "loc": f"{SITE_URL}/{slug}/",
+            "lastmod": today,
+            "changefreq": "monthly",
+            "priority": "0.8",
         })
 
     xml_lines = [
