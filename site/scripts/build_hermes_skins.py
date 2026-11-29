@@ -69,7 +69,7 @@ def esc(value):
 
 
 def card(name, colors):
-    short = name.removeprefix("catalog-")
+    short = name[len("catalog-"):] if name.startswith("catalog-") else name
     bg = colors["background"]
     tx = colors["ui_text"]
     accent = colors.get("ui_accent", colors.get("banner_accent", tx))
