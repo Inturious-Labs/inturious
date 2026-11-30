@@ -102,7 +102,7 @@ def card(name, colors):
  <span class="hs-nm">{esc(short)}</span>
  <span class="hs-sws">{swatches}</span>
  <button class="hs-copy" data-cmd="hermes skin use {esc(name)}" aria-label="Copy install command for {esc(short)}">copy cmd</button>
- <a class="hs-dl" href="skins/{esc(name)}.yaml" download aria-label="Download {esc(name)} YAML">YAML</a>
+ <a class="hs-dl" href="skins/{esc(name)}.yaml" download data-name="{esc(short)}" aria-label="Download {esc(name)} YAML">YAML</a>
 </div>
 </article>'''
 
@@ -140,22 +140,29 @@ PAGE = '''<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hermes Skins Gallery — __TOTAL__ Terminal Color Schemes</title>
-  <meta name="description" content="Browse __TOTAL__ terminal color schemes ported to Hermes Agent. Preview each skin's palette as a Hermes terminal, download its YAML, and install it with one command.">
+  <title>Hermes Skins Gallery — __TOTAL__ Terminal Color Schemes for Hermes Agent</title>
+  <meta name="description" content="Hermes Skins Gallery — browse __TOTAL__ terminal color schemes in the Hermes Agent skin catalog. Preview each skin as a Hermes terminal, download its YAML, and install it into ~/.hermes/skins/.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="keywords" content="Hermes Agent, Hermes skins, skin catalog, terminal color schemes, YAML skins, iTerm2-Color-Schemes">
   <link rel="canonical" href="https://inturious.com/hermes-skins/">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Inturious Labs">
   <meta property="og:url" content="https://inturious.com/hermes-skins/">
-  <meta property="og:title" content="Hermes Skins Gallery — __TOTAL__ Terminal Color Schemes">
-  <meta property="og:description" content="Preview every Hermes Agent terminal skin, download its YAML, and install it with one command.">
+  <meta property="og:title" content="Hermes Skins Gallery — __TOTAL__ Terminal Color Schemes for Hermes Agent">
+  <meta property="og:description" content="Browse __TOTAL__ terminal color schemes in the Hermes Agent skin catalog. Preview each skin as a Hermes terminal and download its YAML.">
   <meta property="og:image" content="https://inturious.com/hermes-skins/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InturiousLabs">
   <meta name="twitter:url" content="https://inturious.com/hermes-skins/">
-  <meta name="twitter:title" content="Hermes Skins Gallery — __TOTAL__ Terminal Color Schemes">
-  <meta name="twitter:description" content="Preview every Hermes Agent terminal skin, download its YAML, and install it with one command.">
+  <meta name="twitter:title" content="Hermes Skins Gallery — __TOTAL__ Terminal Color Schemes for Hermes Agent">
+  <meta name="twitter:description" content="Browse __TOTAL__ terminal color schemes in the Hermes Agent skin catalog. Preview each skin as a Hermes terminal and download its YAML.">
   <meta name="twitter:image" content="https://inturious.com/hermes-skins/og.jpg">
 
   <!-- Favicon -->
@@ -167,10 +174,31 @@ PAGE = '''<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="192x192" href="../img/android-chrome-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="../img/android-chrome-512x512.png">
 
+  <!-- DNS Prefetch & Preconnect for analytics -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.google-analytics.com">
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
+
   <link rel="stylesheet" href="../css/pico.min.css">
   <link rel="stylesheet" href="../css/style.css?v=20261130">
 
   <script src="../scripts/analytics.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Hermes Skins Gallery",
+    "description": "A gallery of __TOTAL__ terminal color schemes in the Hermes Agent skin catalog. Each skin is previewed as a Hermes terminal and offered as a downloadable YAML file.",
+    "url": "https://inturious.com/hermes-skins/",
+    "isPartOf": { "@type": "WebSite", "name": "Inturious Labs", "url": "https://inturious.com/" },
+    "publisher": { "@type": "Organization", "name": "Inturious Labs", "url": "https://inturious.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "Hermes Agent", "url": "https://hermes-agent.nousresearch.com/" },
+    "mainEntity": { "@type": "ItemList", "name": "Hermes Agent skin catalog", "numberOfItems": __TOTAL__, "itemListOrder": "https://schema.org/ItemListOrderAscending" },
+    "keywords": ["Hermes Agent", "Hermes skins", "skin catalog", "terminal color schemes", "YAML skins"]
+  }
+  </script>
 
   <style>
     /* Page-scoped styles: the gallery is a dark terminal grid on the site's dark theme. */
@@ -306,7 +334,7 @@ PAGE = '''<!DOCTYPE html>
   <a class="back-link hs-back" href="../"><span class="hs-back-icon" aria-hidden="true">←</span> Inturious Labs</a>
 
   <section class="hs-hero">
-    <h1>Hermes Skins</h1>
+    <h1>Hermes Skins Gallery</h1>
     <p class="hs-lede">__TOTAL__ terminal color schemes for the <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener noreferrer">Hermes Agent</a> <strong>skin catalog</strong>.</p>
   </section>
 
@@ -444,7 +472,10 @@ document.querySelectorAll('.hs-chip').forEach(chip => {
 
 grid.addEventListener('click', async event => {
   const download = event.target.closest('.hs-dl');
-  if (download) return; // let the browser download the YAML
+  if (download) {
+    if (window.gtag) window.gtag('event', 'download_skin_yaml', { skin: download.dataset.name });
+    return; // let the browser download the YAML
+  }
 
   const copyButton = event.target.closest('.hs-copy');
   const card = event.target.closest('.hs-card');
@@ -453,6 +484,7 @@ grid.addEventListener('click', async event => {
   const command = (copyButton || card).dataset.cmd;
   const name = (copyButton ? card : card).dataset.name;
   if (await copyText(command)) {
+    if (window.gtag) window.gtag('event', 'copy_skin_command', { skin: name, command });
     if (copyButton) {
       copyButton.classList.add('is-copied');
       copyButton.textContent = 'copied ✓';

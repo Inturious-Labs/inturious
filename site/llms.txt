@@ -1,0 +1,33 @@
+# Inturious Labs
+
+> Inturious Labs is an AI-native development studio creating nifty tools for writers, creators, and readers of non-AI-generated content. Website: https://inturious.com/
+
+## Hermes Skins Gallery
+
+- URL: https://inturious.com/hermes-skins/
+- Summary: A visual gallery of 606 terminal color schemes in the Hermes Agent skin catalog. Each skin is previewed as a Hermes terminal, downloadable as a YAML file, and installable into `~/.hermes/skins/`.
+- Official Hermes Agent site: https://hermes-agent.nousresearch.com/
+- Hermes Agent GitHub: https://github.com/NousResearch/hermes-agent
+- Hermes skins documentation: https://hermes-agent.nousresearch.com/docs/user-guide/features/skins
+- Catalog source: https://github.com/mbadolato/iTerm2-Color-Schemes
+- Install steps: download `catalog-<name>.yaml`, move it to `~/.hermes/skins/`, then run `hermes skin use catalog-<name>` or `/skin catalog-<name>` inside a session.
+- Note: Hermes skins are plain YAML files, not plugins. Built-in skins (default, ares, mono, slate, daylight, warm-lightmode, poseidon, sisyphus, charizard) are separate.
+
+## Portfolio
+
+- The Sunday Blender — https://weekly.sundayblender.com — a weekly newsletter for curious kids aged 8–15.
+- Digital Sovereignty Chronicle — https://digitalsovereignty.herbertyang.xyz/ — insights on AI, crypto, decentralization, and data sovereignty.
+- The Remnants of Globalization — https://remnants.herbertyang.xyz/ — stories from the generation born into globalization.
+- Readly — https://readly.space — turns WeChat, X, Medium, and Substack articles into PDFs and EPUBs.
+- Hermes Skins Gallery — https://inturious.com/hermes-skins/ — 606 terminal color schemes for Hermes Agent.
+- Badminton Captain — https://badminton.inturious.com — game intelligence for Shanghai's badminton circuit.
+- CMAA — https://archivechina.art — Chinese Modern Art Archive, 2005–2025.
+- ic123 — https://ic123.xyz — Internet Computer developer resources in Chinese.
+- Prismatic — https://prismatic.directory — helps solopreneurs get projects found inside AI chatbots.
+- Subspend — https://subspend.xyz — tracks spending on AI subscriptions.
+- Herbert Yang — https://herbertyang.xyz — Herbert Yang's digital garden.
+
+## Site resources
+
+- Sitemap: https://inturious.com/sitemap.xml
+- Robots policy: https://inturious.com/robots.txt
