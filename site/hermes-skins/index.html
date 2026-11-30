@@ -37,28 +37,42 @@
 
   <style>
     /* Page-scoped styles: the gallery is a dark terminal grid on the site's dark theme. */
-    .hs-hero { text-align: center; padding: 1rem 0 0.5rem; }
-    .hs-hero h1 { color: #ffffff; font-weight: 700; }
+    .hs-hero { text-align: center; padding: 0.6rem 0 0.2rem; }
+    .hs-hero h1 { color: #ffffff; font-weight: 700; margin-bottom: 0.3rem; }
     .hs-hero .hs-lede {
-      max-width: 800px; margin: 0.5rem auto 0; color: #e0e0e0; line-height: 1.8;
+      max-width: 800px; margin: 0.2rem auto 0; color: #e0e0e0; font-size: 1rem;
     }
-    .hs-lede a { color: #22d3ee; }
 
-    .hs-install { text-align: left; max-width: 800px; margin: 1.5rem auto 0; }
-    .hs-install h2 { color: #f472b6; opacity: 1; }
-    .hs-install ol { padding-left: 1.5rem; }
-    .hs-install li { margin-bottom: 0.6rem; color: #f5f5f5; line-height: 1.7; }
+    .container > section.hs-gallery { max-width: none; text-align: left; margin-top: 0.8rem; }
+
+    .hs-install { text-align: left; max-width: 800px; margin: 1.2rem auto 0; }
+    .hs-install summary {
+      cursor: pointer; color: #f472b6; font-weight: 600; font-size: 0.95rem;
+    }
+    .hs-install summary:hover { color: #22d3ee; }
+    .hs-install ol { padding-left: 1.5rem; margin-top: 0.6rem; }
+    .hs-install li {
+      margin-bottom: 0.4rem; color: rgba(245, 245, 245, 0.75);
+      font-size: 0.9rem; line-height: 1.6;
+    }
     .hs-install code {
       background: rgba(255, 255, 255, 0.08); color: #67e8f9;
       padding: 0.1rem 0.35rem; border-radius: 4px;
-      font-family: ui-monospace, Menlo, monospace; font-size: 0.9em;
+      font-family: ui-monospace, Menlo, monospace; font-size: 0.85em;
     }
     .hs-install .hs-note {
-      margin-top: 0.75rem; color: rgba(245, 245, 245, 0.55); font-size: 0.9rem;
+      margin-top: 0.5rem; color: rgba(245, 245, 245, 0.5); font-size: 0.8rem;
     }
 
-    .container > section.hs-gallery { max-width: none; text-align: left; margin-top: 2rem; }
-    .hs-gallery h2 { color: #f472b6; opacity: 1; text-align: center; }
+    .hs-credit {
+      max-width: 800px; margin: 0.6rem auto 0; text-align: center;
+      color: rgba(245, 245, 245, 0.5); font-size: 0.8rem;
+    }
+    .hs-credit a { color: #22d3ee; }
+    .hs-credit code {
+      font-family: ui-monospace, Menlo, monospace;
+      background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-radius: 4px;
+    }
 
     .hs-bar {
       position: sticky; top: 0; z-index: 5;
@@ -66,23 +80,25 @@
       padding: 0.7rem 0; background: #2d2d2d;
     }
     .hs-q {
-      flex: 1 1 260px; font-size: 1rem; padding: 0.55rem 0.8rem;
+      flex: 1 1 260px; width: auto; font-size: 1rem; padding: 0.55rem 0.8rem;
       border-radius: 8px; border: 1px solid #555; background: #1f1f1f; color: #eee;
     }
     .hs-q::placeholder { color: rgba(245, 245, 245, 0.45); }
     .hs-q:focus { outline: 2px solid #22d3ee; border-color: transparent; }
-    .hs-chips { display: flex; gap: 0.35rem; }
+    .hs-chips { display: flex; gap: 0.35rem; flex: 0 0 auto; }
     .hs-chip {
+      flex: 0 0 auto; width: auto;
       font-size: 0.8rem; padding: 0.35rem 0.7rem; border-radius: 6px;
       border: 1px solid #555; background: #1f1f1f; color: #ddd; cursor: pointer;
     }
     .hs-chip:hover { border-color: #22d3ee; color: #fff; }
     .hs-chip.is-on { background: #22d3ee; border-color: #22d3ee; color: #111; font-weight: 600; }
     .hs-sort {
+      flex: 0 0 auto; width: auto;
       font-size: 0.8rem; padding: 0.35rem 0.5rem; border-radius: 6px;
       border: 1px solid #555; background: #1f1f1f; color: #ddd;
     }
-    .hs-count { font-size: 0.8rem; color: rgba(245, 245, 245, 0.55); white-space: nowrap; }
+    .hs-count { flex: 0 0 auto; font-size: 0.8rem; color: rgba(245, 245, 245, 0.55); white-space: nowrap; }
 
     .hs-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -138,30 +154,17 @@
   <a class="back-link" href="../">← Inturious Labs</a>
 
   <section class="hs-hero">
-    <hgroup>
-      <h1>Hermes Skins</h1>
-      <p class="hs-lede">606 terminal color schemes, ported to Hermes Agent. Preview each palette as a Hermes terminal, download the YAML, and switch to it with one command. Palettes adapted from the <a href="https://github.com/mbadolato/iTerm2-Color-Schemes" target="_blank" rel="noopener noreferrer">iTerm2-Color-Schemes</a> catalog.</p>
-    </hgroup>
-  </section>
-
-  <section class="hs-install">
-    <h2>Install a skin</h2>
-    <ol>
-      <li><strong>Download the YAML.</strong> Click <em>YAML</em> on any card below. The file is named <code>catalog-&lt;name&gt;.yaml</code>.</li>
-      <li><strong>Drop it into Hermes.</strong> Move it to <code>~/.hermes/skins/</code>, keeping the filename.</li>
-      <li><strong>Activate it.</strong> Run <code>hermes skin use catalog-&lt;name&gt;</code> to set your default skin, or <code>/skin catalog-&lt;name&gt;</code> inside a session.</li>
-    </ol>
-    <p class="hs-note">These are user skins — Hermes reads them from <code>~/.hermes/skins/*.yaml</code>. Built-in skins (default, ares, mono, slate…) are separate. With profiles, run <code>hermes -p &lt;profile&gt; skin use catalog-&lt;name&gt;</code>.</p>
+    <h1>Hermes Skins</h1>
+    <p class="hs-lede">606 terminal color schemes for Hermes Agent. Preview, download, install.</p>
   </section>
 
   <section class="hs-gallery">
-    <h2>Browse</h2>
     <div class="hs-bar">
       <input class="hs-q" id="hs-q" type="search" placeholder="filter by name or hex (gruvbox, light, #282828)…" aria-label="Filter skins by name or background hex">
-      <div class="hs-chips" role="group" aria-label="Filter by background polarity">
-        <button class="hs-chip is-on" data-pol="all">All 606</button>
-        <button class="hs-chip" data-pol="light">Light 130</button>
-        <button class="hs-chip" data-pol="dark">Dark 476</button>
+      <div class="hs-chips" aria-label="Filter by background polarity">
+        <button class="hs-chip is-on" type="button" data-pol="all">All 606</button>
+        <button class="hs-chip" type="button" data-pol="light">Light 130</button>
+        <button class="hs-chip" type="button" data-pol="dark">Dark 476</button>
       </div>
       <select class="hs-sort" id="hs-sort" aria-label="Sort skins">
         <option value="az">A → Z</option>
@@ -11687,6 +11690,17 @@
 </div>
 </article>
     </div>
+    <section class="hs-install">
+      <details>
+        <summary>How to install a skin</summary>
+        <ol>
+          <li><strong>Download the YAML.</strong> Click <em>YAML</em> on any card above. The file is named <code>catalog-&lt;name&gt;.yaml</code>.</li>
+          <li><strong>Drop it into Hermes.</strong> Move it to <code>~/.hermes/skins/</code>, keeping the filename.</li>
+          <li><strong>Activate it.</strong> Run <code>hermes skin use catalog-&lt;name&gt;</code> to set your default skin, or <code>/skin catalog-&lt;name&gt;</code> inside a session.</li>
+        </ol>
+        <p class="hs-note">These are user skins — Hermes reads them from <code>~/.hermes/skins/*.yaml</code>. Built-in skins (default, ares, mono, slate…) are separate. With profiles, run <code>hermes -p &lt;profile&gt; skin use catalog-&lt;name&gt;</code>.</p>
+      </details>
+    </section>
   </section>
 </main>
 
@@ -11708,6 +11722,7 @@
     </div>
     <p>&copy; 2026 Inturious Labs. All rights reserved.</p>
     <p><small>A project by <a href="https://herbertyang.xyz/docs/about/herbert-yang/" target="_blank" rel="noopener noreferrer">Herbert Yang</a></small></p>
+    <p class="hs-credit">Palettes adapted from the <a href="https://github.com/mbadolato/iTerm2-Color-Schemes" target="_blank" rel="noopener noreferrer">iTerm2-Color-Schemes</a> catalog. Catalog skins are user skins — Hermes reads them from <code>~/.hermes/skins/*.yaml</code>.</p>
   </div>
 </footer>
 
