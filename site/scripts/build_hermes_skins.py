@@ -194,7 +194,7 @@ PAGE = '''<!DOCTYPE html>
       margin-top: 0.75rem; color: rgba(245, 245, 245, 0.55); font-size: 0.9rem;
     }
 
-    .hs-gallery { max-width: none; text-align: left; margin-top: 2rem; }
+    .container > section.hs-gallery { max-width: none; text-align: left; margin-top: 2rem; }
     .hs-gallery h2 { color: #f472b6; opacity: 1; text-align: center; }
 
     .hs-bar {
@@ -222,7 +222,7 @@ PAGE = '''<!DOCTYPE html>
     .hs-count { font-size: 0.8rem; color: rgba(245, 245, 245, 0.55); white-space: nowrap; }
 
     .hs-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 0.9rem; margin-top: 0.8rem;
     }
     .hs-card {
