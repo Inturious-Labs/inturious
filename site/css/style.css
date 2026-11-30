@@ -105,6 +105,27 @@ a:hover {
   margin-bottom: 2rem;
 }
 
+a.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #22d3ee;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+a.back-link:hover {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.12);
+  color: #67e8f9;
+}
+
 /* Product Page Layout - Constrain content width on desktop */
 .container {
   max-width: 100%;
