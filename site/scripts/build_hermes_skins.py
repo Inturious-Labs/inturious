@@ -168,7 +168,7 @@ PAGE = '''<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="512x512" href="../img/android-chrome-512x512.png">
 
   <link rel="stylesheet" href="../css/pico.min.css">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261130">
 
   <script src="../scripts/analytics.js" defer></script>
 
@@ -179,7 +179,30 @@ PAGE = '''<!DOCTYPE html>
     .hs-hero .hs-lede {
       max-width: 800px; margin: 0.2rem auto 0; color: #e0e0e0; font-size: 1rem;
     }
+    .hs-lede a { color: #22d3ee; }
     .hs-lede strong { color: #22d3ee; font-weight: 600; }
+
+    a.hs-back {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.35rem 0.8rem 0.35rem 0.45rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: #262626;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      color: #22d3ee; font-size: 0.8rem; font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+    a.hs-back:hover {
+      border-color: #22d3ee; background: #303030; color: #67e8f9;
+    }
+    .hs-back-icon {
+      display: inline-flex; width: 1.35rem; height: 1.35rem;
+      align-items: center; justify-content: center;
+      border-radius: 50%; background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35); font-size: 0.85rem;
+    }
 
     .container > section.hs-gallery { max-width: none; text-align: left; margin-top: 0.8rem; }
 
@@ -280,11 +303,11 @@ PAGE = '''<!DOCTYPE html>
 </head>
 <body>
 <main class="container">
-  <a class="back-link" href="../">← Inturious Labs</a>
+  <a class="back-link hs-back" href="../"><span class="hs-back-icon" aria-hidden="true">←</span> Inturious Labs</a>
 
   <section class="hs-hero">
     <h1>Hermes Skins</h1>
-    <p class="hs-lede">__TOTAL__ terminal color schemes for Hermes Agent's <strong>Skins &amp; Themes</strong> system.</p>
+    <p class="hs-lede">__TOTAL__ terminal color schemes for the <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener noreferrer">Hermes Agent</a> <strong>skin catalog</strong>.</p>
   </section>
 
   <section class="hs-install">
