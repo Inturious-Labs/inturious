@@ -42,10 +42,11 @@
     .hs-hero .hs-lede {
       max-width: 800px; margin: 0.2rem auto 0; color: #e0e0e0; font-size: 1rem;
     }
+    .hs-lede strong { color: #22d3ee; font-weight: 600; }
 
     .container > section.hs-gallery { max-width: none; text-align: left; margin-top: 0.8rem; }
 
-    .hs-install { text-align: left; max-width: 800px; margin: 1.2rem auto 0; }
+    .hs-install { text-align: left; max-width: 800px; margin: 0.8rem auto 0; }
     .hs-install summary {
       cursor: pointer; color: #f472b6; font-weight: 600; font-size: 0.95rem;
     }
@@ -63,16 +64,7 @@
     .hs-install .hs-note {
       margin-top: 0.5rem; color: rgba(245, 245, 245, 0.5); font-size: 0.8rem;
     }
-
-    .hs-credit {
-      max-width: 800px; margin: 0.6rem auto 0; text-align: center;
-      color: rgba(245, 245, 245, 0.5); font-size: 0.8rem;
-    }
-    .hs-credit a { color: #22d3ee; }
-    .hs-credit code {
-      font-family: ui-monospace, Menlo, monospace;
-      background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-radius: 4px;
-    }
+    .hs-install .hs-note a { color: #22d3ee; }
 
     .hs-bar {
       position: sticky; top: 0; z-index: 5;
@@ -155,7 +147,20 @@
 
   <section class="hs-hero">
     <h1>Hermes Skins</h1>
-    <p class="hs-lede">606 terminal color schemes for Hermes Agent. Preview, download, install.</p>
+    <p class="hs-lede">606 terminal color schemes for Hermes Agent's <strong>Skins &amp; Themes</strong> system.</p>
+  </section>
+
+  <section class="hs-install">
+    <details>
+      <summary>How to install a skin</summary>
+      <ol>
+        <li><strong>Download the YAML.</strong> Click <em>YAML</em> on any card below. The file is named <code>catalog-&lt;name&gt;.yaml</code>.</li>
+        <li><strong>Drop it into Hermes.</strong> Move it to <code>~/.hermes/skins/</code>, keeping the filename.</li>
+        <li><strong>Activate it.</strong> Run <code>hermes skin use catalog-&lt;name&gt;</code> to set your default skin, or <code>/skin catalog-&lt;name&gt;</code> inside a session.</li>
+      </ol>
+      <p class="hs-note">Palettes adapted from the <a href="https://github.com/mbadolato/iTerm2-Color-Schemes" target="_blank" rel="noopener noreferrer">iTerm2-Color-Schemes</a> catalog. Catalog skins are user skins — Hermes reads them from <code>~/.hermes/skins/*.yaml</code>. Built-in skins (default, ares, mono, slate…) are separate.</p>
+      <p class="hs-note">With profiles, run <code>hermes -p &lt;profile&gt; skin use catalog-&lt;name&gt;</code>.</p>
+    </details>
   </section>
 
   <section class="hs-gallery">
@@ -11690,17 +11695,6 @@
 </div>
 </article>
     </div>
-    <section class="hs-install">
-      <details>
-        <summary>How to install a skin</summary>
-        <ol>
-          <li><strong>Download the YAML.</strong> Click <em>YAML</em> on any card above. The file is named <code>catalog-&lt;name&gt;.yaml</code>.</li>
-          <li><strong>Drop it into Hermes.</strong> Move it to <code>~/.hermes/skins/</code>, keeping the filename.</li>
-          <li><strong>Activate it.</strong> Run <code>hermes skin use catalog-&lt;name&gt;</code> to set your default skin, or <code>/skin catalog-&lt;name&gt;</code> inside a session.</li>
-        </ol>
-        <p class="hs-note">These are user skins — Hermes reads them from <code>~/.hermes/skins/*.yaml</code>. Built-in skins (default, ares, mono, slate…) are separate. With profiles, run <code>hermes -p &lt;profile&gt; skin use catalog-&lt;name&gt;</code>.</p>
-      </details>
-    </section>
   </section>
 </main>
 
@@ -11722,7 +11716,6 @@
     </div>
     <p>&copy; 2026 Inturious Labs. All rights reserved.</p>
     <p><small>A project by <a href="https://herbertyang.xyz/docs/about/herbert-yang/" target="_blank" rel="noopener noreferrer">Herbert Yang</a></small></p>
-    <p class="hs-credit">Palettes adapted from the <a href="https://github.com/mbadolato/iTerm2-Color-Schemes" target="_blank" rel="noopener noreferrer">iTerm2-Color-Schemes</a> catalog. Catalog skins are user skins — Hermes reads them from <code>~/.hermes/skins/*.yaml</code>.</p>
   </div>
 </footer>
 
